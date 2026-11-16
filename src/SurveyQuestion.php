@@ -155,9 +155,9 @@ class SurveyQuestion extends CommonDBChild
             $canpurge = false;
         }
 
-        // Add-question ajax action
-        $add_script  = '';
-        $add_onclick = "viewAddQuestion$sID$rand_survey();";
+        // Add-question ajax action, bound to the link by surveyquestion_list.html.twig
+        $add_script   = '';
+        $add_function = "viewAddQuestion$sID$rand_survey";
         if ($canadd) {
             // Emit the JS via Html::scriptBlock() (framework primitive) instead of
             // a raw echoed <script>; interpolated ids are numeric (survey id + rand).
@@ -216,7 +216,7 @@ class SurveyQuestion extends CommonDBChild
             'can_add'       => $canadd,
             'can_purge'     => $canpurge,
             'add_script'    => $add_script,
-            'add_onclick'   => $add_onclick,
+            'add_function'  => $add_function,
             'type_name'     => self::getTypeName(2),
             'checkall'      => $checkall,
             'ma_top'        => $ma_top,
@@ -258,8 +258,7 @@ class SurveyQuestion extends CommonDBChild
 
         $array = self::getQuestionTypeList();
         ob_start();
-        Dropdown::showFromArray('type', $array, ['value'     => $surveyquestion->fields['type'],
-            'on_change' => "plugin_satisfaction_loadtype(this.value, \"" . self::NOTE . "\");"]);
+        $type_rand = Dropdown::showFromArray('type', $array, ['value' => $surveyquestion->fields['type']]);
         $type_dropdown = ob_get_clean();
 
         $script = "function plugin_satisfaction_loadtype(val, note){";
@@ -269,6 +268,12 @@ class SurveyQuestion extends CommonDBChild
                   $('#show_note').hide();
                }";
         $script .= "};";
+        // Bound here rather than through an on_change, which Dropdown::showFromArray() writes as an
+        // inline onchange handler (CSP). The script follows the dropdown in the template; select2
+        // only fires jQuery events.
+        $script .= "$('#dropdown_type$type_rand').on('change', function () {
+                  plugin_satisfaction_loadtype(this.value, \"" . self::NOTE . "\");
+               });";
         $type_script = Html::scriptBlock($script);
 
         ob_start();
@@ -354,13 +359,14 @@ class SurveyQuestion extends CommonDBChild
         }
 
         return [
-            'edit'         => $canedit,
-            'edit_onclick' => "viewEditQuestion" . $items_id . $id . "$rand();",
-            'row_id'       => "viewquestion" . $items_id . $id . $rand,
-            'checkbox'     => $checkbox,
-            'edit_script'  => $edit_script,
-            'name'         => $this->fields["name"],
-            'type'         => self::getQuestionType($this->fields["type"]),
+            'edit'          => $canedit,
+            // Bound to the row by surveyquestion_list.html.twig
+            'edit_function' => "viewEditQuestion" . $items_id . $id . $rand,
+            'row_id'        => "viewquestion" . $items_id . $id . $rand,
+            'checkbox'      => $checkbox,
+            'edit_script'   => $edit_script,
+            'name'          => $this->fields["name"],
+            'type'          => self::getQuestionType($this->fields["type"]),
         ];
     }
 
