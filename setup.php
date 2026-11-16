@@ -116,6 +116,9 @@ function plugin_version_satisfaction()
         'author'       => "<a href='https://blogglpi.infotel.com'>Infotel</a>, Xavier CAILLAUD",
         'license'        => 'GPLv2+',
         'homepage'       => 'https://github.com/pluginsGLPI/satisfaction',
+        // No inline event handler, javascript: URL nor script without nonce: the plugin works
+        // under the Content Security Policy of GLPI
+        'csp_compliant'  => true,
         'requirements'   => [
             'glpi' => [
                 'min' => PLUGIN_SATISFACTION_MIN_GLPI,

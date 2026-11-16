@@ -29,9 +29,16 @@
    <div id="{{ container_id }}"></div>
    {{ add_script|raw }}
    <div class="center">
-      <a class="submit btn btn-primary" href="javascript:{{ add_onclick }}">
+      <a class="submit btn btn-primary" href="#" role="button" id="{{ add_function }}_link">
          {{ __('Add a new translation') }}
       </a>
+      {# Bound here rather than through a javascript: URL (CSP): the function carries a random suffix #}
+      <script>
+         document.getElementById('{{ add_function }}_link').addEventListener('click', (event) => {
+            event.preventDefault();
+            {{ add_function }}();
+         });
+      </script>
    </div>
    <br>
 {% endif %}
@@ -51,12 +58,22 @@
          </tr>
          {% for row in rows %}
             {{ row.edit_script|raw }}
-            <tr class="tab_bg_1">
+            <tr class="tab_bg_1" id="{{ row.row_id }}">
                {% if can_edit %}<td class="center">{{ row.checkbox|raw }}</td>{% endif %}
-               <td{% if can_edit %} style="cursor:pointer;text-align:center;" onclick="{{ row.onclick }}"{% endif %}>{{ row.language }}</td>
-               <td{% if can_edit %} style="cursor:pointer;text-align:center;" onclick="{{ row.onclick }}"{% endif %}>{{ row.question }}</td>
-               <td{% if can_edit %} style="cursor:pointer;text-align:center;" onclick="{{ row.onclick }}"{% endif %}>{{ row.value }}</td>
+               <td{% if can_edit %} style="cursor:pointer;text-align:center;" data-satisfaction-edit{% endif %}>{{ row.language }}</td>
+               <td{% if can_edit %} style="cursor:pointer;text-align:center;" data-satisfaction-edit{% endif %}>{{ row.question }}</td>
+               <td{% if can_edit %} style="cursor:pointer;text-align:center;" data-satisfaction-edit{% endif %}>{{ row.value }}</td>
             </tr>
+            {% if can_edit %}
+               {# Bound here rather than through inline handlers (CSP): the function carries a random suffix #}
+               <script>
+                  document.querySelectorAll('#{{ row.row_id }} [data-satisfaction-edit]').forEach((cell) => {
+                     cell.addEventListener('click', () => {
+                        {{ row.edit_function }}();
+                     });
+                  });
+               </script>
+            {% endif %}
          {% endfor %}
       </table>
    </div>

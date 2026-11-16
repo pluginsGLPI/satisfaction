@@ -36,7 +36,14 @@
 {% if can_add %}
    {{ add_script|raw }}
    <div class="center">
-      <a href="javascript:{{ add_onclick }}">{{ __('Add a question', 'satisfaction') }}</a>
+      <a href="#" role="button" id="{{ add_function }}_link">{{ __('Add a question', 'satisfaction') }}</a>
+      {# Bound here rather than through a javascript: URL (CSP): the function carries a random suffix #}
+      <script>
+         document.getElementById('{{ add_function }}_link').addEventListener('click', (event) => {
+            event.preventDefault();
+            {{ add_function }}();
+         });
+      </script>
    </div>
    <br>
 {% endif %}
@@ -60,13 +67,21 @@
       {% for row in rows %}
          {{ row.edit_script|raw }}
          <tr class="tab_bg_2"
-             {% if row.edit %}style="cursor:pointer" onclick="{{ row.edit_onclick }}" id="{{ row.row_id }}"{% endif %}>
+             {% if row.edit %}style="cursor:pointer" id="{{ row.row_id }}"{% endif %}>
             {% if can_purge %}
                <td width="10">{{ row.checkbox|raw }}</td>
             {% endif %}
             <td class="left">{{ row.name|nl2br }}</td>
             <td class="left">{{ row.type }}</td>
          </tr>
+         {% if row.edit %}
+            {# Bound here rather than through an inline handler (CSP): the function carries a random suffix #}
+            <script>
+               document.getElementById('{{ row.row_id }}').addEventListener('click', () => {
+                  {{ row.edit_function }}();
+               });
+            </script>
+         {% endif %}
       {% endfor %}
    </table>
    {{ ma_bottom|raw }}

@@ -236,8 +236,9 @@ class SurveyReminder extends CommonDBChild
             'can_add'                 => $canadd,
             'can_purge'               => $canpurge,
             'add_scripts'             => $add_scripts,
-            'add_onclick'             => "viewAddReminder$sID$rand_survey();",
-            'add_predefined_onclick'  => "viewAddPredefinedReminder$sID$rand_survey();",
+            // Bound to their links by surveyreminder_list.html.twig
+            'add_function'            => "viewAddReminder$sID$rand_survey",
+            'add_predefined_function' => "viewAddPredefinedReminder$sID$rand_survey",
             'reminders_days_dropdown' => $reminders_days_dropdown,
             'survey_id'               => (int) $sID,
             'checkall'                => $checkall,
@@ -372,7 +373,8 @@ class SurveyReminder extends CommonDBChild
 
         return [
             'edit'          => $canedit,
-            'edit_onclick'  => "viewEditReminder" . $items_id . $id . "$rand();",
+            // Bound to the row by surveyreminder_list.html.twig
+            'edit_function' => "viewEditReminder" . $items_id . $id . $rand,
             'row_id'        => "viewquestion" . $items_id . $id . $rand,
             'checkbox'      => $checkbox,
             'edit_script'   => $edit_script,

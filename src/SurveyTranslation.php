@@ -219,13 +219,15 @@ class SurveyTranslation extends CommonDBChild
                 $surveyQuestion->getFromDB($data['glpi_plugin_satisfaction_surveyquestions_id']);
 
                 $rows[] = [
-                    'edit'        => $canedit,
-                    'onclick'     => "viewEditTranslation" . $data['id'] . "$rand();",
-                    'checkbox'    => $checkbox,
-                    'edit_script' => $edit_script,
-                    'language'    => Dropdown::getLanguageName($data['language']),
-                    'question'    => $surveyQuestion->getName(),
-                    'value'       => $data['value'],
+                    'edit'          => $canedit,
+                    // Bound to the cells of the row by surveytranslation_list.html.twig
+                    'edit_function' => "viewEditTranslation" . $data['id'] . $rand,
+                    'row_id'        => "viewtranslation_row" . $data['id'] . $rand,
+                    'checkbox'      => $checkbox,
+                    'edit_script'   => $edit_script,
+                    'language'      => Dropdown::getLanguageName($data['language']),
+                    'question'      => $surveyQuestion->getName(),
+                    'value'         => $data['value'],
                 ];
             }
 
@@ -242,7 +244,8 @@ class SurveyTranslation extends CommonDBChild
             'can_edit'     => $canedit,
             'container_id' => "viewtranslation" . $item->getID() . $rand,
             'add_script'   => $add_script,
-            'add_onclick'  => "addTranslation" . $item->getID() . "$rand();",
+            // Bound to the button by surveytranslation_list.html.twig
+            'add_function' => "addTranslation" . $item->getID() . $rand,
             'checkall'     => $checkall,
             'ma_top'       => $ma_top,
             'ma_bottom'    => $ma_bottom,
