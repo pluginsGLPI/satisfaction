@@ -245,7 +245,7 @@ class Survey extends CommonDBTM
      *
      * @param $input datas used to add the item
      *
-     * @return false modified $input array
+     * @return array|false modified $input array, false to refuse the addition
      **/
     public function prepareInputForAdd($input)
     {
@@ -278,7 +278,7 @@ class Survey extends CommonDBTM
      *
      * @param $input datas used to update the item
      *
-     * @return false modified $input array
+     * @return array|false modified $input array, false to refuse the update
      **/
     public function prepareInputForUpdate($input)
     {

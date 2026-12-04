@@ -133,18 +133,6 @@ parameters:
 			path: src/Reminder.php
 
 		-
-			message: '#^Method GlpiPlugin\\Satisfaction\\Survey\:\:prepareInputForAdd\(\) should return false but returns array\<string, mixed\>\.$#'
-			identifier: return.type
-			count: 1
-			path: src/Survey.php
-
-		-
-			message: '#^Method GlpiPlugin\\Satisfaction\\Survey\:\:prepareInputForUpdate\(\) should return false but returns array\<string, mixed\>\.$#'
-			identifier: return.type
-			count: 1
-			path: src/Survey.php
-
-		-
 			message: '#^Method GlpiPlugin\\Satisfaction\\SurveyAnswer\:\:displaySatisfaction\(\) should return bool but empty return statement found\.$#'
 			identifier: return.empty
 			count: 1
